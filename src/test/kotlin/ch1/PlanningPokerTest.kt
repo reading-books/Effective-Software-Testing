@@ -1,0 +1,39 @@
+package ch1
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class PlanningPokerTest {
+    @Test
+    fun testIdentifyExtremesOnBook() {
+        val planningPoker = PlanningPoker()
+        val estimates = listOf(
+            Estimate("kim", 12),
+            Estimate("dong", 22),
+            Estimate("hun", 13),
+            Estimate("john", 42),
+            Estimate("doe", 2),
+        )
+
+        val developers = planningPoker.identifyExtremesOnBook(estimates)
+        assertEquals(developers[0], "doe")
+        assertEquals(developers[1], "john")
+    }
+
+
+    @Test
+    fun testIdentifyExtremes() {
+        val planningPoker = PlanningPoker()
+        val estimates = listOf(
+            Estimate("kim", 12),
+            Estimate("dong", 22),
+            Estimate("hun", 13),
+            Estimate("john", 42),
+            Estimate("doe", 2),
+        )
+
+        val developers = planningPoker.identifyExtremes(estimates)
+        assertEquals(developers[0], "doe")
+        assertEquals(developers[1], "john")
+    }
+}
