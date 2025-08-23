@@ -1,9 +1,31 @@
 package ch1
 
+import org.junit.jupiter.api.assertThrows
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class PlanningPokerTest {
+
+    @Test
+    fun testEmptyList() {
+        val planningPoker = PlanningPoker()
+        val estimates = emptyList<Estimate>()
+        assertThrows<IllegalArgumentException> {
+            planningPoker.identifyExtremesOnBook(estimates)
+        }
+    }
+
+    @Test
+    fun testSingleList() {
+        val planningPoker = PlanningPoker()
+        val estimates = listOf(
+            Estimate("kim", 12),
+        )
+        assertThrows<IllegalArgumentException> {
+            planningPoker.identifyExtremesOnBook(estimates)
+        }
+    }
+
     @Test
     fun testIdentifyExtremesOnBookSorted() {
         val planningPoker = PlanningPoker()

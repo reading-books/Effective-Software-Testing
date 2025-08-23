@@ -5,6 +5,9 @@ class PlanningPoker {
     fun identifyExtremesOnBook(
         estimates: List<Estimate>
     ): List<String?> {
+        if(estimates.isEmpty()) throw IllegalArgumentException("estimates cannot be null or empty")
+        if(estimates.size == 1) throw IllegalArgumentException("there has to be more than 1 estimate in the list")
+
         var lowestEstimate: Estimate? = null
         var highestEstimate: Estimate? = null
 
