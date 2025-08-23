@@ -12,7 +12,7 @@ class PlanningPoker {
             if (highestEstimate == null || e.value > highestEstimate.value) {
                 highestEstimate = e
             }
-            else if (lowestEstimate == null || e.value < lowestEstimate.value) {
+            if (lowestEstimate == null || e.value < lowestEstimate.value) {
                 lowestEstimate = e
             }
         }
