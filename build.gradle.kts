@@ -11,6 +11,8 @@ repositories {
 }
 
 dependencies {
+    implementation("net.jqwik:jqwik-spring:0.10.0")
+
     testImplementation(kotlin("test"))
 }
 

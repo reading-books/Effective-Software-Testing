@@ -1,10 +1,43 @@
 package ch1
 
+import net.jqwik.api.Arbitraries
+import net.jqwik.api.Combinators
+import net.jqwik.api.ForAll
+import net.jqwik.api.Property
+import net.jqwik.api.Provide
+import net.jqwik.api.arbitraries.ListArbitrary
 import org.junit.jupiter.api.assertThrows
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class PlanningPokerTest {
+
+    @Property
+    fun inAnyOrder(@ForAll("estimates") estimates: MutableList<Estimate>) {
+        estimates.add(Estimate("MrLow", 1))
+        estimates.add(Estimate("MrHigh", 100))
+
+        estimates.shuffle()
+
+        val planningPoker = PlanningPoker()
+        val developers = planningPoker.identifyExtremesOnBook(estimates)
+        assertTrue {
+            developers.contains("MrLow")
+            developers.contains("MrHigh")
+        }
+    }
+
+    @Provide
+    fun estimates() : ListArbitrary<Estimate> {
+        val names = Arbitraries.strings()
+            .withCharRange('a', 'z').ofLength(5)
+
+        val values = Arbitraries.longs().between(2, 99)
+        return Combinators.combine(names, values)
+            .`as` { name, value -> Estimate(name, value) }
+            .list().ofMinSize(1)
+    }
 
     @Test
     fun testEmptyList() {
